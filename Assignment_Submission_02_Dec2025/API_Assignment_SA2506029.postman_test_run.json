@@ -1,0 +1,249 @@
+{
+	"id": "8cfd81c6-f899-4eb9-8cfc-f7c26e076e66",
+	"name": "API_Assignment_SA2506029",
+	"timestamp": "2025-12-02T10:01:28.435Z",
+	"collection_id": "25985032-f93fb4d3-7347-4ff7-879d-70b7a8d24b4d",
+	"folder_id": 0,
+	"environment_id": "25985032-f4c06bd6-cfd5-4ac1-a5eb-dc8d9ee1705b",
+	"totalPass": 17,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2025-12-02T10:01:18.209Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "b30cc975-edee-467b-a492-e7ef31d7883f",
+			"name": "FindStatusAvailablePet",
+			"url": "https://petstore.swagger.io/v2/pet/findByStatus?status=available",
+			"time": 2606,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Testcase to check the status code": true,
+				"Testcase to check the response time": true,
+				"Testcase to check the response status code": true,
+				"Testcase to check the response headers": true,
+				"Testcase to check the response body": true,
+				"Testcase to find status of pet is available": true
+			},
+			"testPassFailCounts": {
+				"Testcase to check the status code": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to check the response time": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to check the response status code": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to check the response headers": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to check the response body": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to find status of pet is available": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2606
+			],
+			"allTests": [
+				{
+					"Testcase to check the status code": true,
+					"Testcase to check the response time": true,
+					"Testcase to check the response status code": true,
+					"Testcase to check the response headers": true,
+					"Testcase to check the response body": true,
+					"Testcase to find status of pet is available": true
+				}
+			]
+		},
+		{
+			"id": "8f685264-278e-446f-95c3-70dbe53379f6",
+			"name": "AddNewPet",
+			"url": "https://petstore.swagger.io/v2/pet",
+			"time": 288,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Pet id Successfull": true,
+				"Pet name is correct": true,
+				"Pet status is available": true,
+				"Pet id is not null": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Pet id Successfull": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Pet name is correct": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Pet status is available": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Pet id is not null": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				288
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Pet id Successfull": true,
+					"Pet name is correct": true,
+					"Pet status is available": true,
+					"Pet id is not null": true
+				}
+			]
+		},
+		{
+			"id": "cab5afae-f042-4af6-b0d0-80e8a1725811",
+			"name": "getAddedPet_by_generatedID",
+			"url": "https://petstore.swagger.io/v2/pet/111",
+			"time": 288,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Testcase to check the status code": true,
+				"Testcase to check added data": true
+			},
+			"testPassFailCounts": {
+				"Testcase to check the status code": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Testcase to check added data": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				288
+			],
+			"allTests": [
+				{
+					"Testcase to check the status code": true,
+					"Testcase to check added data": true
+				}
+			]
+		},
+		{
+			"id": "16db22f3-c712-416b-9ec8-94ff64ab4067",
+			"name": "UpdateExistingPet",
+			"url": "https://petstore.swagger.io/v2/pet",
+			"time": 292,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response body contains name": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body contains name": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				292
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response body contains name": true
+				}
+			]
+		},
+		{
+			"id": "b389c826-06c6-49dc-ad23-10e4951adf3b",
+			"name": "Delete_existingPet",
+			"url": "https://petstore.swagger.io/v2/pet/111",
+			"time": 287,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Status Message is OK": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Status Message is OK": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				287
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Status Message is OK": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 3761,
+	"collection": {
+		"requests": [
+			{
+				"id": "b30cc975-edee-467b-a492-e7ef31d7883f",
+				"method": "GET"
+			},
+			{
+				"id": "8f685264-278e-446f-95c3-70dbe53379f6",
+				"method": "POST"
+			},
+			{
+				"id": "cab5afae-f042-4af6-b0d0-80e8a1725811",
+				"method": "GET"
+			},
+			{
+				"id": "16db22f3-c712-416b-9ec8-94ff64ab4067",
+				"method": "PUT"
+			},
+			{
+				"id": "b389c826-06c6-49dc-ad23-10e4951adf3b",
+				"method": "DELETE"
+			}
+		]
+	}
+}

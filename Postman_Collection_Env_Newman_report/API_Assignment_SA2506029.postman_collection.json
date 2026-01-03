@@ -1,0 +1,350 @@
+{
+	"info": {
+		"_postman_id": "f93fb4d3-7347-4ff7-879d-70b7a8d24b4d",
+		"name": "API_Assignment_SA2506029",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25985032",
+		"_collection_link": "https://automation-3549.postman.co/workspace/Automation2506049~275283fc-ed4e-46f4-81fa-a77151bdb749/collection/25985032-f93fb4d3-7347-4ff7-879d-70b7a8d24b4d?action=share&source=collection_link&creator=25985032"
+	},
+	"item": [
+		{
+			"name": "FindStatusAvailablePet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Testcase to check the status code\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"pm.test(\"Testcase to check the response time\", function () { \r",
+							"    pm.expect(pm.response.responseTime).to.be.below(5000);\r",
+							"})\r",
+							"pm.test(\"Testcase to check the response status code\", function () {\r",
+							"    pm.expect(pm.response.code).to.eql(200);\r",
+							"})\r",
+							"pm.test(\"Testcase to check the response headers\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+							"})\r",
+							"let res = pm.response.json();\r",
+							"pm.test(\"Testcase to check the response body\", function () {\r",
+							"    pm.expect(res).to.be.an(\"array\");\r",
+							"})\r",
+							"pm.test(\"Testcase to find status of pet is available\", function(){\r",
+							"   let jsonData = pm.response.json();\r",
+							"     jsonData.forEach((pet)=>{\r",
+							"        if(pet.status===\"available\"){\r",
+							"            console.log(`Pet Name: ${pet.name}`);\r",
+							"        }\r",
+							"    })\r",
+							"   })\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/pet/findByStatus?status=available",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"pet",
+						"findByStatus"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "available"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AddNewPet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let res = pm.response.json();\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"let petId = res.id;\r",
+							"console.log(petId);\r",
+							"pm.test(\"Pet id Successfull\", function(){\r",
+							"    pm.expect(res.id).to.eql(111);\r",
+							"})\r",
+							"pm.environment.set(\"petId\", petId);\r",
+							"pm.test(\"Pet name is correct\", function () {\r",
+							"    pm.expect(res.name).to.eql(\"My pet Name SAM doggie\");\r",
+							"    console.log(res.name);\r",
+							"})\r",
+							"pm.test(\"Pet status is available\", function () {\r",
+							"    pm.expect(res.status).to.eql(\"available\");\r",
+							"})\r",
+							"pm.test(\"Pet id is not null\", function () {\r",
+							"    pm.expect(petId).to.not.eql(null);\r",
+							"})\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"id\": 111,\r\n\"category\": {\r\n\"id\": 0,\r\n\"name\": \"string\"\r\n},\r\n\"name\": \"My pet Name SAM doggie\", \"photoUrls\": [\r\n\"string\"\r\n],\r\n\"tags\": [\r\n{\r\n\"id\": 0,\r\n\"name\": \"string\"\r\n}\r\n],\r\n\"status\": \"available\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/pet",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"pet"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAddedPet_by_generatedID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Testcase to check the status code\", function(){\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"pm.test(\"Testcase to check added data\",function(){\r",
+							"    let res =pm.response.json();\r",
+							"    console.log(\"Response payload \"+ res);\r",
+							"     console.log(\"Name of the pet is  \"+ res.name);\r",
+							"     pm.expect(res.name).to.eql(\"My pet Name SAM doggie\");\r",
+							"     pm.expect(res.id).to.eql(111);\r",
+							"     console.log(res.id);\r",
+							"     pm.expect(res.category.name).to.eql(\"string\");\r",
+							"     pm.expect(res.status).to.eql(\"available\");\r",
+							"    pm.expect(res.photoUrls[0]).to.eql(\"string\");\r",
+							"})\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/pet/111",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"pet",
+						"111"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateExistingPet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let res = pm.response.json();\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.eql(200);\r",
+							"  //  console.log(response.code);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response body contains name\", function () {\r",
+							"    pm.expect(res.name).to.eql(\"doggie\");\r",
+							"//console.log(res.name);\r",
+							"});\r",
+							"console.log(res);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"id\": 0,\r\n\"category\": {\r\n\"id\": 0,\r\n\"name\": \"string\"\r\n},\r\n\"name\": \"doggie\", \"photoUrls\": [\r\n\"string\"\r\n],\r\n\"tags\": [ {\r\n\"id\": 0,\r\n\"name\": \"string\"\r\n}\r\n],\r\n\"status\": \"available\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/pet",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"pet"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete_existingPet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let res = pm.response.json();\r",
+							"console.log(res);\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status Message is OK\", function () {\r",
+							"    pm.expect(pm.response.status).to.eql(\"OK\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://petstore.swagger.io/v2/pet/111",
+					"protocol": "https",
+					"host": [
+						"petstore",
+						"swagger",
+						"io"
+					],
+					"path": [
+						"v2",
+						"pet",
+						"111"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
